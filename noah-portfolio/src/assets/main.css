@@ -1,0 +1,5 @@
+@import './base.css';
+
+html.dark {
+  color-scheme: dark;
+}
