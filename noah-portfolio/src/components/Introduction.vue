@@ -18,13 +18,20 @@ const now = new Date();
 const programmingSince = (now.getTime() - roughStart.getTime()) / (1000 * 3600 * 24 * 365.25)
 
 const timeProgramming = ref(programmingSince.toFixed(1))
-const githubCommits = ref(0)
+const githubContributions = ref(0)
+const linesWrote = ref(0)
 
 
-axios.get("https://raw.githubusercontent.com/noahrepublic/commit-counter/main/commit-count.txt").then((response) => {
+axios.get("https://raw.githubusercontent.com/noahrepublic/contribute-counter/main/contributions.txt").then((response) => {
     const data = response.data
 
-    githubCommits.value = data
+    githubContributions.value = data
+})
+
+axios.get("https://raw.githubusercontent.com/noahrepublic/contribute-counter/main/linesWrote.txt").then((response) => {
+    const data = response.data
+
+    linesWrote.value = data
 })
 
 </script>
@@ -55,8 +62,18 @@ axios.get("https://raw.githubusercontent.com/noahrepublic/commit-counter/main/co
                 <h3>{{ Intl.NumberFormat('en-US', {
   notation: "compact",
   maximumFractionDigits: 1
-}).format(githubCommits) }}</h3>
-                <p>public commits</p>
+}).format(githubContributions) }}</h3>
+                <p>public contributions</p>
+            </li>
+        </ul>
+
+        <ul>
+            <li>
+                <h3>{{ Intl.NumberFormat('en-US', {
+  notation: "compact",
+  maximumFractionDigits: 1
+}).format(linesWrote) }}</h3>
+                <p>lines committed</p>
             </li>
         </ul>
     </section>
@@ -159,7 +176,7 @@ axios.get("https://raw.githubusercontent.com/noahrepublic/commit-counter/main/co
 
     position: absolute;
 
-    top: 30%;
+    top: 20%;
     right: 5%;
     li {
         list-style: none;
