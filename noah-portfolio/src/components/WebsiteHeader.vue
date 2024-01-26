@@ -22,11 +22,10 @@ const pageTitle = ref('header')
   
   float: left;
 
-  margin-top: 0;
+  margin-top: .25em;;
   z-index: 1;
 
   top: 0;
-
 
 
    span {
