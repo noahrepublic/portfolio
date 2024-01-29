@@ -1,0 +1,1 @@
+import{d as e,c as t,a as o,o as _}from"./index-5aC_OtM4.js";const r=e({__name:"Socials",setup(a){return(n,c)=>null}}),l=e({__name:"SocialsView",setup(a){return(n,c)=>(_(),t("main",null,[o(r)]))}});export{l as default};
