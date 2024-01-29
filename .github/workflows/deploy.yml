@@ -15,6 +15,7 @@ jobs:
         cache: 'npm'
     - name: Install dependencies
       run: |
+        cd noah-portfolio
         npm install
     - run: npm run build
     - name: Commit files
