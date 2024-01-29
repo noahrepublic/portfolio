@@ -23,9 +23,7 @@ jobs:
         git config --local user.name ${{ secrets.GIT_NAME }}
         git add dist -f
         git commit -m "add build"
-        
-        git pull origin gh-pages
-        git add *
+       
         git subtree push --prefix dist origin gh-pages
 
     - name: Push changes
