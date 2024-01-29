@@ -1,0 +1,88 @@
+
+<script setup lang="ts">
+
+import { ref } from 'vue'
+
+import ProjectCard from './ProjectCard.vue'
+
+const projects = [
+    {
+        title: "Chromatic Sync",
+        description: "3rd place in the Roblox Connect 2023 Game Jam, theme 'Parallelism'",
+        imageSrc:"https://i.imgur.com/CnqbpMn.png",
+        fileType: "lua",
+        background: {R: 66, G: 86, B: 158},
+        linkSrc: "https://www.roblox.com/games/14231965598/Chromatic-Sync",
+    },
+
+    {
+        title: "Total Chaos",
+        description: "? place in the Roblox Connect 2024 Game Jam,'Unexpected Development'",
+        imageSrc:"https://i.imgur.com/09BJSJ8.png",
+        fileType: "lua",
+        background: {R: 212, G: 158, B: 148},
+        linkSrc: "https://noahrepublic.github.io/DataKeep/",
+    },
+
+    {
+        title: "DataKeep",
+        description: "A Promise-based DataStore library in Lua, using Roblox's DatastoreService",
+        imageSrc:"https://i.imgur.com/u5nF2jN.png",
+        fileType: "lua",
+        background: {R: 53, G: 53, B: 53},
+        linkSrc: "https://noahrepublic.github.io/DataKeep/",
+    },
+    
+    
+
+]
+
+</script>
+
+<template>
+    <section id="resume-page">
+        <div className="resume-page-container">
+            <ProjectCard
+                v-for="project in projects"
+                :title="project.title"
+                :description="project.description"
+                :imageSrc="project.imageSrc"
+                :fileType="project.fileType"
+                :linkSrc="project.linkSrc"
+                :background="project.background"
+            />
+        </div>
+    </section>
+</template>
+
+<style>
+
+   
+    #resume-page {
+        max-width: min(95%, 100% - 0.75rem);
+
+        position: absolute;
+        top: 55%;
+    }
+
+    .resume-header {
+        white-space: nowrap;
+        overflow: auto;
+
+        margin-left: 5%;
+
+        font-size: 4rem;
+    }
+
+    .resume-page-container {
+        white-space: nowrap;
+        overflow: auto;
+   
+        margin-left: 40px;
+        margin-right: 40px;
+
+        width: 100%;
+    }
+
+    
+</style>

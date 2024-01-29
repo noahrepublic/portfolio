@@ -41,7 +41,7 @@ axios.get("https://raw.githubusercontent.com/noahrepublic/contribute-counter/mai
         <h1 :class="introHeader">
         Hi. I am,
         <h2 :class="introHeader2">Noah Williams</h2>
-    </h1>
+        </h1>
 
     <p :class="introParagraph">
         I'm a Canadian programmer who enjoys messing with computers
@@ -77,14 +77,13 @@ axios.get("https://raw.githubusercontent.com/noahrepublic/contribute-counter/mai
             </li>
         </ul>
     </section>
- 
+
 </template>
 
 <style>
 
 .introHeader {
     font-size: 4rem;
-
 
     margin-left: 1em;
     
@@ -107,6 +106,8 @@ axios.get("https://raw.githubusercontent.com/noahrepublic/contribute-counter/mai
         white-space: normal;
         font-size: min(5vw, 2.15rem);
     }
+
+
 }
 
 .introHeader2 {
@@ -176,7 +177,7 @@ axios.get("https://raw.githubusercontent.com/noahrepublic/contribute-counter/mai
 
     position: absolute;
 
-    top: 20%;
+    top: 16%;
     right: 5%;
     li {
         list-style: none;

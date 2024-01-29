@@ -16,7 +16,7 @@ const navRef = ref('nav');
     <nav :class="navRef">
       <WebsiteHeader />
       <RouterLink to="/">Home</RouterLink>
-      <RouterLink to="/about">About</RouterLink>
+      <RouterLink to="/socials">Socials</RouterLink>
     </nav>
 
     <RouterView />
@@ -36,39 +36,40 @@ header {
   margin: 0 auto 2rem;
 }
 
-
 .nav {
   background-color: white;
 
   width: 100%;
-  height: 2%;
+  height: 4%;
   position: fixed;
-  top: 1;
-  z-index: 0;
+  top: 0;
+  z-index: 1;
 
   text-align: right;
 
-  
   display: inline-block;
   justify-content: right;
   margin: 0;
 }
+
+
 
 .nav a {
   font-size: 1.5rem;
   text-align: right;
   display: inline-block;
 
+
+
   padding: 0 1rem;
 
   margin-right: .2%;
-  margin-top: 0%;
+  margin-top: .25em;
 
   color: black;
   text-decoration: none;
 
   font-weight: bold;
-  
 
   transform: scale(1);
 }
@@ -79,6 +80,7 @@ header {
   transition: 0.05s;
   transform: scale(1.05);
 }
+
 
 
 </style>
