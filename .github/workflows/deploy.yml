@@ -25,8 +25,9 @@ jobs:
         git add dist -f
         git commit -m "add build"
 
-        git config pull.rebase true
+   
         git pull origin gh-pages
+        git rebase --skip
         
        
         git subtree push --prefix dist origin gh-pages
