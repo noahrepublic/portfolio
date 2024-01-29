@@ -22,6 +22,7 @@ jobs:
         git config --local user.email ${{ secrets.GIT_EMAIL }}
         git config --local user.name ${{ secrets.GIT_NAME }}
        
+        git config pull.rebase false
         git pull origin gh-pages
         git add dist -f
         git commit -m "add build"
