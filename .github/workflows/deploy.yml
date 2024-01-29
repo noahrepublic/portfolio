@@ -25,7 +25,7 @@ jobs:
         git commit -m "add build"
         
         git pull origin gh-pages
-        git rebase gh-pages
+        git merge --no-ff
         git subtree push --prefix dist origin gh-pages
 
     - name: Push changes
