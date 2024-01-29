@@ -17,7 +17,7 @@ jobs:
       run: |
         cd ./noah-portfolio
         npm install
-    - run: npm run build
+        npm run build
     - name: Commit files
       run: |
         git config --local user.email ${{ secrets.GIT_EMAIL }}
