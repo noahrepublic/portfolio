@@ -27,7 +27,7 @@ jobs:
 
         git config pull.ff only
         git pull origin gh-pages
-       
+        git merge --no-ff
         
        
         git subtree push --prefix dist origin gh-pages
