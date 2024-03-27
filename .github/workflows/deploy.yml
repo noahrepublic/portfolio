@@ -1,9 +1,10 @@
 name: Website Deploy
 
 on:
-    push:
-        branches:
-        - main
+  push:
+    branches:
+      - main
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -21,11 +22,14 @@ jobs:
       run: |
         git config --local user.email ${{ secrets.GIT_EMAIL }}
         git config --local user.name ${{ secrets.GIT_NAME }}
-        git add . -f
-        git commit -m "add build"
-        git subtree push --prefix dist origin gh-pages
-    - name: Push changes
-      uses: ad-m/github-push-action@master
-      with:
-        github_token: ${{ secrets.TOKEN }}
-      
+        git add .
+        git commit -m "build"
+    - name: Try subtree push
+      id: first_push
+      run: |
+        git subtree push --prefix=dist origin gh-pages
+      continue-on-error: true
+    - name: Chain push
+      if: steps.first_push.outcome != 'success'
+      run: |
+        git push origin `git subtree split --prefix=dist main`:gh-pages --force
