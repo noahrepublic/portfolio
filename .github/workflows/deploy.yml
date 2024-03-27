@@ -22,7 +22,7 @@ jobs:
       run: |
         git config --local user.email ${{ secrets.GIT_EMAIL }}
         git config --local user.name ${{ secrets.GIT_NAME }}
-        git add .
+        git add * -f
         git commit -m "build"
     - name: Try subtree push
       id: first_push
