@@ -17,18 +17,7 @@ jobs:
       run: |
         npm install
         npm run build
-    - name: Commit files
-      run: |
-        git config --local user.email ${{ secrets.GIT_EMAIL }}
-        git config --local user.name ${{ secrets.GIT_NAME }}
-  
-        git commit -am "Docs"
-        git push
-       
-     
-
-    - name: Push changes
-      uses: ad-m/github-push-action@master
+ 
       with:
         github_token: ${{ secrets.TOKEN }}
       
