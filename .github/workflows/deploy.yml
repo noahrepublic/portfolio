@@ -29,6 +29,5 @@ jobs:
         git subtree push --prefix dist origin gh-pages     
 
 
-      with:
-        github_token: ${{ secrets.TOKEN }}
+     
       
