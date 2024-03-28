@@ -17,11 +17,11 @@ const projects = [
 
     {
         title: "Total Chaos",
-        description: "? place in the Roblox Connect 2024 Game Jam,'Unexpected Development'",
+        description: "Roblox Connect 2024 Game Jam,'Unexpected Development'",
         imageSrc:"https://i.imgur.com/09BJSJ8.png",
         fileType: "lua",
         background: {R: 212, G: 158, B: 148},
-        linkSrc: "https://noahrepublic.github.io/DataKeep/",
+        linkSrc: "https://www.roblox.com/games/16127165234/Total-Chaos",
     },
 
     {
@@ -39,7 +39,7 @@ const projects = [
         imageSrc:"https://i.imgur.com/92XUWY4.jpeg",
         fileType: "lua",
         background: {R: 212, G: 212, B: 212},
-        linkSrc: "https://noahrepublic.github.io/portfolio/",
+        linkSrc: "https://github.com/noahrepublic/portfolio",
     },
 
 
