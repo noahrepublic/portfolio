@@ -4,6 +4,7 @@ import WebsiteHeader from './components/WebsiteHeader.vue'
 
 import { ref } from 'vue';
 
+
 const navRef = ref('nav');
 </script>
 
@@ -15,21 +16,36 @@ const navRef = ref('nav');
 
     <nav :class="navRef">
       <WebsiteHeader />
+ 
+      
       <RouterLink to="/">Home</RouterLink>
       <RouterLink to="/socials">Socials</RouterLink>
     </nav>
 
     <RouterView />
+
+
   </div>
 </template>
 
 
 
 <style scoped>
+
 header {
   line-height: 1.5;
   max-height: 100vh;
 }
+
+#darkToggle {
+  position: fixed;
+  bottom: .3em;
+  right: .5em;
+  width: 2em;
+  height: 2em;
+  z-index: 1;
+}
+
 
 .logo {
   display: block;
@@ -80,6 +96,8 @@ header {
   transition: 0.05s;
   transform: scale(1.05);
 }
+
+
 
 
 
