@@ -53,7 +53,7 @@ axios.get("https://raw.githubusercontent.com/noahrepublic/contribute-counter/mai
 
     <section id="intro-stats">
         <ul>
-            <li>``
+            <li>
                 <h3>{{ timeProgramming }}</h3>
                 <p>years programming</p>
             </li>
@@ -157,7 +157,7 @@ axios.get("https://raw.githubusercontent.com/noahrepublic/contribute-counter/mai
     max-width: clamp(95%, calc(100% - .75rem));
 
    position: relative;
-   margin-top: 2rem;
+   margin-top: 5rem;
 
    > div {
         > h1 {
@@ -183,7 +183,7 @@ axios.get("https://raw.githubusercontent.com/noahrepublic/contribute-counter/mai
 
     position: relative;
 
-    top: 16%;
+    top: 6rem;
     right: 5%;
   
     li {

@@ -111,8 +111,6 @@ const {title, description, linkSrc, imageSrc, background, fileType} = defineProp
             font-size: 1.15rem;
             font-weight: 500;
         }
-
-   
     }
 
     .card-title {

@@ -42,6 +42,7 @@ const projects = [
         linkSrc: "https://github.com/noahrepublic/portfolio",
     },
 
+    
 
 ]
 
@@ -91,7 +92,8 @@ const projects = [
         margin-left: 2.5rem;
         margin-right: 2.5rem;
 
-      
+        top: 6rem;
+        position: relative;
 
         width: 100%;
     }
