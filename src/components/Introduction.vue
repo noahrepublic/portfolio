@@ -38,20 +38,22 @@ axios.get("https://raw.githubusercontent.com/noahrepublic/contribute-counter/mai
 
 <template>
     <section id="intro-container">
-        <h1 :class="introHeader">
-        Hi. I am,
-        <h2 :class="introHeader2">Noah Williams</h2>
-        </h1>
+        <div>
+            <h1 :class="introHeader">
+                Hi. I am,
+                <h2 :class="introHeader2">Noah Williams</h2>
+            </h1>
 
-    <p :class="introParagraph">
-        I'm a Canadian programmer who enjoys messing with computers
-    </p>
+            <p :class="introParagraph">
+                I'm a Canadian programmer who enjoys messing with computers
+            </p>
+        </div>
     </section>
     
 
     <section id="intro-stats">
         <ul>
-            <li>
+            <li>``
                 <h3>{{ timeProgramming }}</h3>
                 <p>years programming</p>
             </li>
@@ -60,9 +62,10 @@ axios.get("https://raw.githubusercontent.com/noahrepublic/contribute-counter/mai
         <ul>
             <li>
                 <h3>{{ Intl.NumberFormat('en-US', {
-  notation: "compact",
-  maximumFractionDigits: 1
-}).format(githubContributions) }}</h3>
+                    notation: "compact",
+                    maximumFractionDigits: 1
+                    }).format(githubContributions) }}
+                </h3>
                 <p>public contributions</p>
             </li>
         </ul>
@@ -70,9 +73,10 @@ axios.get("https://raw.githubusercontent.com/noahrepublic/contribute-counter/mai
         <ul>
             <li>
                 <h3>{{ Intl.NumberFormat('en-US', {
-  notation: "compact",
-  maximumFractionDigits: 1
-}).format(linesWrote) }}</h3>
+                    notation: "compact",
+                    maximumFractionDigits: 1
+                    }).format(linesWrote) }}
+                </h3>
                 <p>lines committed</p>
             </li>
         </ul>
@@ -85,6 +89,7 @@ axios.get("https://raw.githubusercontent.com/noahrepublic/contribute-counter/mai
 .introHeader {
     font-size: 4rem;
 
+    position: absolute;
     margin-left: 1em;
     
     float: left;
@@ -111,6 +116,7 @@ axios.get("https://raw.githubusercontent.com/noahrepublic/contribute-counter/mai
 }
 
 .introHeader2 {
+    position: absolute;
     font-size: 10rem;
     white-space: nowrap;
 
@@ -131,54 +137,55 @@ axios.get("https://raw.githubusercontent.com/noahrepublic/contribute-counter/mai
     
     p {
         white-space: normal;
-        font-size: min(5vw, 2.15rem);
+        font-size: min(10vw, 7.15rem);
     }
 }
-
-
 .introParagraph {
-    font-size: 2.5rem;
-    white-space: nowrap;
+    position: relative;
 
-    margin-right: 50%;
+    float: left;
 
-    position: absolute;
-    top: 35%;
-    left: 5%;
- 
+    text-wrap: wrap;
+    inline-size: 60vw;
 
-     span {
-        position: relative;
-        display: flex;
-    
-        h2 {
-            opacity: .5;
-            padding-right: .35em;
-            margin-top: 2em;
-            font-size: min(11.5vw, 3.75rem);
-        }
-    }
-    
-    p {
-        white-space: normal;
-        font-size: min(5vw, 2.15rem);
-    }
-
-
+    top: 20rem;
+    left: 5rem;
 }
+
 
 #intro-container {
     max-width: clamp(95%, calc(100% - .75rem));
+
+   position: relative;
+   margin-top: 2rem;
+
+   > div {
+        > h1 {
+            font-size: clamp(1.1rem, 5.25vw, 3.75rem);
+
+            > h2 {
+                font-size: clamp(1rem, 12.5vw, 7.75rem);
+            }
+        }
+
+        > p {
+            font-size: clamp(1.015rem, 3.125vw, 2rem);
+            font-weight: 400;
+            max-width: 70rem;
+        }
+        margin-bottom: 3rem;
+   }
 
    
 }
 
 #intro-stats {
 
-    position: absolute;
+    position: relative;
 
     top: 16%;
     right: 5%;
+  
     li {
         list-style: none;
     }
@@ -188,14 +195,41 @@ axios.get("https://raw.githubusercontent.com/noahrepublic/contribute-counter/mai
     }
 
     h3 {
-        font-size: clamp(1rem, 9vw, 2.5rem);
+        font-size: clamp(1rem, 5vw, 2.5rem);
+        margin-bottom: -1rem;
     }
 
     p {
-        margin-top: -40px;
+     
         font-size: clamp(.5rem, 4vw, 1.25rem);
         opacity: .8;
     }
 }
+
+@media (max-width: 600px) {
+    .introParagraph {
+        position: relative;
+
+        float: left;
+
+        text-wrap: wrap;
+        inline-size: 60vw;
+
+        top: 7rem;
+        left: 2rem;
+    }
+
+    #intro-stats {
+
+        position: relative;
+
+        top: 10rem;
+        right: 5%;
+
+    }
+
+
+}
+
 
 </style>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
 import WebsiteHeader from './components/WebsiteHeader.vue'
+import NavBar from './components/NavBar.vue'
 
 import { ref } from 'vue';
 
@@ -15,11 +16,12 @@ const navRef = ref('nav');
     </header>
 
     <nav :class="navRef">
-      <WebsiteHeader />
+      <NavBar></NavBar>
+      <!-- <WebsiteHeader /> -->
  
       
-      <RouterLink to="/">Home</RouterLink>
-      <RouterLink to="/socials">Socials</RouterLink>
+      <!-- <RouterLink to="/">Home</RouterLink>
+      <RouterLink to="/socials">Socials</RouterLink> -->
     </nav>
 
     <RouterView />
@@ -74,8 +76,6 @@ header {
   font-size: 1.5rem;
   text-align: right;
   display: inline-block;
-
-
 
   padding: 0 1rem;
 

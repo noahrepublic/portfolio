@@ -57,10 +57,10 @@ const {title, description, linkSrc, imageSrc, background, fileType} = defineProp
 
         padding: 10em 0 0;
 
-        min-width: 42ch;
+        min-width: 20ch;
         max-width: 42ch;
 
-        height: 340px;
+        height: 21rem;
 
         isolation: isolate;
 
@@ -81,10 +81,25 @@ const {title, description, linkSrc, imageSrc, background, fileType} = defineProp
         }
     }
 
+
+    @media (max-width: 600px) {
+        .projectCard {
+       
+            min-width: 30ch;
+            max-width: 30ch;
+
+            min-height: 14rem;
+            max-height: 14rem;
+        }
+    }
+
     .card-content {
         position: relative;
         padding: 1.25rem;
     
+        transform: translateY(-4em);
+
+      
         background: linear-gradient(
             hsl(0 0% 0% / 0),
             hsl(0 0% 0% / .2) 10%,

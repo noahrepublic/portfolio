@@ -71,7 +71,7 @@ const projects = [
     #resume-page {
         max-width: min(95%, 100% - 0.75rem);
 
-        position: absolute;
+        position: relative;
         top: 55%;
     }
 
@@ -88,11 +88,30 @@ const projects = [
         white-space: nowrap;
         overflow: auto;
    
-        margin-left: 40px;
-        margin-right: 40px;
+        margin-left: 2.5rem;
+        margin-right: 2.5rem;
+
+      
 
         width: 100%;
     }
 
+
+    @media (max-width: 600px) {
+   
+
+        .resume-page-container {
+            white-space: nowrap;
+            overflow: auto;
     
+            margin-left: .1rem;
+            margin-right: .1rem;
+
+            position: relative;
+            top: 10rem;
+
+            width: 100%;
+        }
+    }
+
 </style>
