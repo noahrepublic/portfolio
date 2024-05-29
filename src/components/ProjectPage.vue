@@ -35,7 +35,7 @@ const projects = [
     
     {
         title: "This Website",
-        description: "Created in JS with Vue and CSS deployed in Github Pages",
+        description: "Created in JS with Vue and CSS deployed with Github Pages",
         imageSrc:"https://i.imgur.com/92XUWY4.jpeg",
         fileType: "lua",
         background: {R: 212, G: 212, B: 212},
