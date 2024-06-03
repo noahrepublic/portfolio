@@ -223,7 +223,7 @@ axios.get("https://raw.githubusercontent.com/noahrepublic/contribute-counter/mai
 
         position: relative;
 
-        top: 10rem;
+        top: 13rem;
         right: 5%;
 
     }

@@ -110,7 +110,7 @@ const projects = [
             margin-right: .1rem;
 
             position: relative;
-            top: 10rem;
+            top: 14rem;
 
             width: 100%;
         }
