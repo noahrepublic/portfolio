@@ -109,4 +109,13 @@ main {
 
 @media (prefers-reduced-motion: reduce) {
   .aurora span { animation: none !important; }
+
+  /* Without this, reveal elements stay stuck at opacity:0 because the
+     entrance animation/transition that would reveal them is disabled. */
+  .reveal,
+  .reveal-init {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
 }
