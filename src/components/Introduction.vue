@@ -1,235 +1,271 @@
-
 <script setup lang="ts">
+import { ref, onMounted, onBeforeUnmount } from 'vue'
+import axios from 'axios'
+import AnimatedNumber from './AnimatedNumber.vue'
 
-import { reactive, ref } from 'vue'
-import axios from 'axios';
+const roughStart = new Date('06/19/2021')
+const now = new Date()
+const programmingSince =
+  (now.getTime() - roughStart.getTime()) / (1000 * 3600 * 24 * 365.25)
 
-// we need to also use .get on each takes owner, and repo
-
-
-const introHeader = ref('introHeader')
-const introHeader2 = ref('introHeader2')
-const introParagraph = ref('introParagraph')
-const showOffText = ref('showOffText')
-
-const roughStart = new Date("06/19/2021");
-const now = new Date();
-
-const programmingSince = (now.getTime() - roughStart.getTime()) / (1000 * 3600 * 24 * 365.25)
-
-const timeProgramming = ref(programmingSince.toFixed(1))
+const timeProgramming = Number(programmingSince.toFixed(1))
 const githubContributions = ref(0)
 const linesWrote = ref(0)
 
+axios
+  .get('https://raw.githubusercontent.com/noahrepublic/contribute-counter/main/contributions.txt')
+  .then((r) => (githubContributions.value = Number(r.data)))
+  .catch(() => {})
 
-axios.get("https://raw.githubusercontent.com/noahrepublic/contribute-counter/main/contributions.txt").then((response) => {
-    const data = response.data
+axios
+  .get('https://raw.githubusercontent.com/noahrepublic/contribute-counter/main/linesWrote.txt')
+  .then((r) => (linesWrote.value = Number(r.data)))
+  .catch(() => {})
 
-    githubContributions.value = data
+// rotating role word
+const roles = ['games', 'systems', 'tools', 'libraries', 'experiences']
+const roleIndex = ref(0)
+let timer = 0
+onMounted(() => {
+  timer = window.setInterval(() => {
+    roleIndex.value = (roleIndex.value + 1) % roles.length
+  }, 2200)
 })
-
-axios.get("https://raw.githubusercontent.com/noahrepublic/contribute-counter/main/linesWrote.txt").then((response) => {
-    const data = response.data
-
-    linesWrote.value = data
-})
-
+onBeforeUnmount(() => clearInterval(timer))
 </script>
 
 <template>
-    <section id="intro-container">
-        <div>
-            <h1 :class="introHeader">
-                Hi. I am,
-                <h2 :class="introHeader2">Noah Williams</h2>
-            </h1>
+  <section class="hero container">
+    <div class="badge reveal" style="animation-delay: 0.05s">
+      <span class="badge-dot"></span>
+      <span class="mono">NW Games Programming</span>
+      <span class="badge-sep">·</span>
+      <span class="badge-role">Independent Contractor</span>
+    </div>
 
-            <p :class="introParagraph">
-                I'm a Canadian programmer who enjoys messing with computers
-            </p>
-        </div>
-    </section>
-    
+    <h1 class="hero-title reveal" style="animation-delay: 0.12s">
+      Hi, I'm <span class="grad">Noah Williams</span>.
+    </h1>
 
-    <section id="intro-stats">
-        <ul>
-            <li>
-                <h3>{{ timeProgramming }}</h3>
-                <p>years programming</p>
-            </li>
-        </ul>
+    <p class="hero-role reveal" style="animation-delay: 0.18s">
+      I build
+      <span class="role-track">
+        <transition name="roll" mode="out-in">
+          <span :key="roleIndex" class="role-word">{{ roles[roleIndex] }}</span>
+        </transition>
+      </span>
+    </p>
 
-        <ul>
-            <li>
-                <h3>{{ Intl.NumberFormat('en-US', {
-                    notation: "compact",
-                    maximumFractionDigits: 1
-                    }).format(githubContributions) }}
-                </h3>
-                <p>public contributions</p>
-            </li>
-        </ul>
+    <p class="hero-sub reveal" style="animation-delay: 0.24s">
+      A Canadian programmer who enjoys messing with computers — shipping Roblox
+      games, libraries, and tools. Mostly found deep in
+      <span class="mono accent">Lua</span> and the web.
+    </p>
 
-        <ul>
-            <li>
-                <h3>{{ Intl.NumberFormat('en-US', {
-                    notation: "compact",
-                    maximumFractionDigits: 1
-                    }).format(linesWrote) }}
-                </h3>
-                <p>lines committed</p>
-            </li>
-        </ul>
-    </section>
+    <div class="hero-actions reveal" style="animation-delay: 0.32s">
+      <a href="#work" class="btn btn-primary">View my work</a>
+      <RouterLink to="/socials" class="btn btn-ghost">Get in touch</RouterLink>
+    </div>
 
+    <div class="stats reveal" style="animation-delay: 0.4s">
+      <div class="stat">
+        <span class="stat-num">
+          <AnimatedNumber :value="timeProgramming" :decimals="1" />
+        </span>
+        <span class="stat-label">years programming</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">
+          <AnimatedNumber :value="githubContributions" compact />
+        </span>
+        <span class="stat-label">public contributions</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">
+          <AnimatedNumber :value="linesWrote" compact />
+        </span>
+        <span class="stat-label">lines committed</span>
+      </div>
+    </div>
+  </section>
 </template>
 
-<style>
-
-.introHeader {
-    font-size: 4rem;
-
-    position: absolute;
-    margin-left: 1em;
-    
-    float: left;
-    margin-top: 4%;
-
-     span {
-        position: relative;
-        display: flex;
-    
-        h2 {
-            opacity: .5;
-            padding-right: .35em;
-            margin-top: 2em;
-            font-size: min(11.5vw, 3.75rem);
-        }
-    }
-    
-    p {
-        white-space: normal;
-        font-size: min(5vw, 2.15rem);
-    }
-
-
+<style scoped>
+.hero {
+  padding-top: clamp(7.5rem, 17vh, 12rem);
+  padding-bottom: 2rem;
+  max-width: 900px;
 }
 
-.introHeader2 {
-    position: absolute;
-    font-size: 10rem;
-    white-space: nowrap;
-
-    margin-top: 0%;
-    
-
-     span {
-        position: relative;
-        display: flex;
-    
-        h2 {
-            opacity: .5;
-            padding-right: .35em;
-            margin-top: 2em;
-            font-size: min(11.5vw, 3.75rem);
-        }
-    }
-    
-    p {
-        white-space: normal;
-        font-size: min(10vw, 7.15rem);
-    }
-}
-.introParagraph {
-    position: relative;
-
-    float: left;
-
-    text-wrap: wrap;
-    inline-size: 60vw;
-
-    top: 20rem;
-    left: 5rem;
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  background: rgba(21, 21, 29, 0.6);
+  backdrop-filter: blur(8px);
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  margin-bottom: 1.9rem;
+  white-space: nowrap;
+  max-width: 100%;
 }
 
-
-#intro-container {
-    max-width: clamp(95%, calc(100% - .75rem));
-
-   position: relative;
-   margin-top: 5rem;
-
-   > div {
-        > h1 {
-            font-size: clamp(1.1rem, 5.25vw, 3.75rem);
-
-            > h2 {
-                font-size: clamp(1rem, 12.5vw, 7.75rem);
-            }
-        }
-
-        > p {
-            font-size: clamp(1.015rem, 3.125vw, 2rem);
-            font-weight: 400;
-            max-width: 70rem;
-        }
-        margin-bottom: 3rem;
-   }
-
-   
+@media (max-width: 420px) {
+  .badge {
+    font-size: 0.72rem;
+    gap: 0.45rem;
+    padding: 0.4rem 0.8rem;
+  }
+}
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 0 0 rgba(124, 140, 255, 0.6);
+  animation: ping 2.4s var(--ease) infinite;
+}
+@keyframes ping {
+  0% { box-shadow: 0 0 0 0 rgba(124, 140, 255, 0.5); }
+  70% { box-shadow: 0 0 0 7px rgba(124, 140, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(124, 140, 255, 0); }
+}
+.badge-sep {
+  color: var(--faint);
+}
+.badge-role {
+  color: var(--text);
 }
 
-#intro-stats {
-
-    position: relative;
-
-    top: 6rem;
-    right: 5%;
-  
-    li {
-        list-style: none;
-    }
-
-    h3, p {
-        text-align: right;
-    }
-
-    h3 {
-        font-size: clamp(1rem, 5vw, 2.5rem);
-        margin-bottom: -1rem;
-    }
-
-    p {
-     
-        font-size: clamp(.5rem, 4vw, 1.25rem);
-        opacity: .8;
-    }
+.hero-title {
+  font-size: clamp(2.7rem, 8.5vw, 5.4rem);
+  font-weight: 800;
+  line-height: 1.0;
+  letter-spacing: -0.045em;
+  margin-bottom: 0.9rem;
 }
 
-@media (max-width: 600px) {
-    .introParagraph {
-        position: relative;
-
-        float: left;
-
-        text-wrap: wrap;
-        inline-size: 60vw;
-
-        top: 7rem;
-        left: 2rem;
-    }
-
-    #intro-stats {
-
-        position: relative;
-
-        top: 13rem;
-        right: 5%;
-
-    }
-
-
+.grad {
+  background: linear-gradient(
+    100deg,
+    var(--accent) 0%,
+    var(--accent-2) 35%,
+    #8fd6ff 55%,
+    var(--accent-2) 75%,
+    var(--accent) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
 }
 
+.hero-role {
+  font-size: clamp(1.3rem, 4vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--muted);
+  margin-bottom: 1.6rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5ch;
+}
+.role-track {
+  position: relative;
+  display: inline-block;
+}
+.role-word {
+  display: inline-block;
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.roll-enter-active,
+.roll-leave-active {
+  transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+}
+.roll-enter-from {
+  opacity: 0;
+  transform: translateY(0.5em);
+}
+.roll-leave-to {
+  opacity: 0;
+  transform: translateY(-0.5em);
+}
 
+.hero-sub {
+  font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+  color: var(--muted);
+  max-width: 42ch;
+  margin-bottom: 2.25rem;
+}
+.accent {
+  color: var(--accent);
+}
+
+.hero-actions {
+  display: flex;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  margin-bottom: 3.5rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.6rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: transform 0.2s var(--ease), box-shadow 0.25s var(--ease),
+    background 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn-primary {
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  color: #0b0b0f;
+  box-shadow: 0 8px 30px rgba(124, 140, 255, 0.3);
+}
+.btn-primary:hover {
+  box-shadow: 0 14px 44px rgba(124, 140, 255, 0.5);
+}
+.btn-ghost {
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+}
+.btn-ghost:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1.5rem, 6vw, 4rem);
+  padding-top: 2.25rem;
+  border-top: 1px solid var(--border);
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+}
+.stat-num {
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-family: var(--font-mono);
+}
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--faint);
+  margin-top: 0.15rem;
+}
 </style>

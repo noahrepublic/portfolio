@@ -1,146 +1,114 @@
-
 <script setup lang="ts">
-
-import { ref } from 'vue'
-
 import ProjectCard from './ProjectCard.vue'
 
 const projects = [
-    {
-        title: "Draw Tower Race",
-        description: "A game I created & maintained under the employer Serunite. Peak CCU: 350K",
-        imageSrc:"https://i.imgur.com/xK5Mu6H.png",
-        fileType: "lua",
-        background: {R: 87, G: 122, B: 255},
-        linkSrc: "https://www.roblox.com/games/73956553001240/Volleyball-Legends",
-    },
-    {
-        title: "Draw Tower Race",
-        description: "A game I created under the employer Serunite",
-        imageSrc:"https://i.imgur.com/fPYFkiE.png",
-        fileType: "lua",
-        background: {R: 87, G: 122, B: 255},
-        linkSrc: "https://www.roblox.com/games/18756924020/Draw-Tower-Race",
-    },
-
-    {
-        title: "Drive and Crash",
-        description: "A game I created under the employer Serunite",
-        imageSrc:"https://i.imgur.com/TPzRXyJ.png",
-        fileType: "lua",
-        background: {R: 255, G: 122, B: 158},
-        linkSrc: "https://www.roblox.com/games/18372257158/Drive-and-Crash-Into-People",
-    },
-
-    {
-        title: "Chromatic Sync",
-        description: "3rd place in the Roblox Connect 2023 Game Jam, theme 'Parallelism'",
-        imageSrc:"https://i.imgur.com/CnqbpMn.png",
-        fileType: "lua",
-        background: {R: 66, G: 86, B: 158},
-        linkSrc: "https://www.roblox.com/games/14231965598/Chromatic-Sync",
-    },
-
-    {
-        title: "Total Chaos",
-        description: "Roblox Connect 2024 Game Jam,'Unexpected Development'",
-        imageSrc:"https://i.imgur.com/09BJSJ8.png",
-        fileType: "lua",
-        background: {R: 212, G: 158, B: 148},
-        linkSrc: "https://www.roblox.com/games/16127165234/Total-Chaos",
-    },
-
-    {
-        title: "DataKeep",
-        description: "A Promise-based DataStore library in Lua, using Roblox's DatastoreService",
-        imageSrc:"https://i.imgur.com/u5nF2jN.png",
-        fileType: "lua",
-        background: {R: 53, G: 53, B: 53},
-        linkSrc: "https://noahrepublic.github.io/DataKeep/",
-    },
-    
-    {
-        title: "This Website",
-        description: "Created in JS with Vue and CSS deployed with Github Pages",
-        imageSrc:"https://i.imgur.com/92XUWY4.jpeg",
-        fileType: "lua",
-        background: {R: 212, G: 212, B: 212},
-        linkSrc: "https://github.com/noahrepublic/portfolio",
-    },
-
-    
-
+  {
+    title: 'Volleyball Legends',
+    description: 'A game I created & maintained under the employer Serunite. Peak CCU: 350K.',
+    imageSrc: 'https://i.imgur.com/xK5Mu6H.png',
+    tag: 'Roblox · Lua',
+    linkSrc: 'https://www.roblox.com/games/73956553001240/Volleyball-Legends',
+  },
+  {
+    title: 'Draw Tower Race',
+    description: 'A game I created under the employer Serunite.',
+    imageSrc: 'https://i.imgur.com/fPYFkiE.png',
+    tag: 'Roblox · Lua',
+    linkSrc: 'https://www.roblox.com/games/18756924020/Draw-Tower-Race',
+  },
+  {
+    title: 'Drive and Crash',
+    description: 'A game I created under the employer Serunite.',
+    imageSrc: 'https://i.imgur.com/TPzRXyJ.png',
+    tag: 'Roblox · Lua',
+    linkSrc: 'https://www.roblox.com/games/18372257158/Drive-and-Crash-Into-People',
+  },
+  {
+    title: 'Chromatic Sync',
+    description: "3rd place in the Roblox Connect 2023 Game Jam, theme 'Parallelism'.",
+    imageSrc: 'https://i.imgur.com/CnqbpMn.png',
+    tag: 'Game Jam',
+    linkSrc: 'https://www.roblox.com/games/14231965598/Chromatic-Sync',
+  },
+  {
+    title: 'Total Chaos',
+    description: "Roblox Connect 2024 Game Jam, theme 'Unexpected Development'.",
+    imageSrc: 'https://i.imgur.com/09BJSJ8.png',
+    tag: 'Game Jam',
+    linkSrc: 'https://www.roblox.com/games/16127165234/Total-Chaos',
+  },
+  {
+    title: 'DataKeep',
+    description: "A Promise-based DataStore library in Lua, built on Roblox's DataStoreService.",
+    imageSrc: 'https://i.imgur.com/u5nF2jN.png',
+    tag: 'Open Source',
+    linkSrc: 'https://noahrepublic.github.io/DataKeep/',
+  },
+  {
+    title: 'This Website',
+    description: 'Built with Vue & CSS, deployed with GitHub Pages.',
+    imageSrc: 'https://i.imgur.com/92XUWY4.jpeg',
+    tag: 'Vue · Web',
+    linkSrc: 'https://github.com/noahrepublic/portfolio',
+  },
 ]
-
 </script>
 
 <template>
-    <section id="resume-page">
-        <div className="resume-page-container">
-            <ProjectCard
-                v-for="project in projects"
-                :title="project.title"
-                :description="project.description"
-                :imageSrc="project.imageSrc"
-                :fileType="project.fileType"
-                :linkSrc="project.linkSrc"
-                :background="project.background"
-            />
-        </div>
-    </section>
+  <section id="work" class="work container">
+    <div class="work-head">
+      <p class="work-eyebrow mono" v-reveal>Selected work</p>
+      <h2 class="work-title" v-reveal="80">Things I've built &amp; shipped.</h2>
+      <p class="work-sub" v-reveal="140">Games, libraries, and experiments — most are live and playable.</p>
+    </div>
 
-    
+    <div class="grid">
+      <ProjectCard
+        v-for="(project, i) in projects"
+        :key="project.linkSrc"
+        :title="project.title"
+        :description="project.description"
+        :imageSrc="project.imageSrc"
+        :tag="project.tag"
+        :linkSrc="project.linkSrc"
+        :index="i"
+      />
+    </div>
+  </section>
 </template>
 
-<style>
+<style scoped>
+.work {
+  padding-top: 4rem;
+}
 
-   
-    #resume-page {
-        max-width: min(95%, 100% - 0.75rem);
+.work-head {
+  margin-bottom: 2.5rem;
+}
 
-        position: relative;
-        top: 55%;
-    }
+.work-eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
 
-    .resume-header {
-        white-space: nowrap;
-        overflow: auto;
+.work-title {
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
 
-        margin-left: 2%;
-        margin-top: 4%;
+.work-sub {
+  color: var(--muted);
+  margin-top: 0.4rem;
+  font-size: 1.05rem;
+}
 
-        font-size: 2.5rem;
-    }
-
-    .resume-page-container {
-        white-space: nowrap;
-        overflow: auto;
-   
-        margin-left: 2.5rem;
-        margin-right: 2.5rem;
-
-        top: 7rem;
-        position: relative;
-
-        width: 100%;
-    }
-
-
-    @media (max-width: 600px) {
-   
-
-        .resume-page-container {
-            white-space: nowrap;
-            overflow: auto;
-    
-            margin-left: .1rem;
-            margin-right: .1rem;
-
-            position: relative;
-            top: 14rem;
-
-            width: 100%;
-        }
-    }
-
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.5rem;
+}
 </style>
