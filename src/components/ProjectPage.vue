@@ -7,6 +7,32 @@ import ProjectCard from './ProjectCard.vue'
 
 const projects = [
     {
+        title: "Draw Tower Race",
+        description: "A game I created & maintained under the employer Serunite. Peak CCU: 350K",
+        imageSrc:"https://i.imgur.com/xK5Mu6H.png",
+        fileType: "lua",
+        background: {R: 87, G: 122, B: 255},
+        linkSrc: "https://www.roblox.com/games/73956553001240/Volleyball-Legends",
+    },
+    {
+        title: "Draw Tower Race",
+        description: "A game I created under the employer Serunite",
+        imageSrc:"https://i.imgur.com/fPYFkiE.png",
+        fileType: "lua",
+        background: {R: 87, G: 122, B: 255},
+        linkSrc: "https://www.roblox.com/games/18756924020/Draw-Tower-Race",
+    },
+
+    {
+        title: "Drive and Crash",
+        description: "A game I created under the employer Serunite",
+        imageSrc:"https://i.imgur.com/TPzRXyJ.png",
+        fileType: "lua",
+        background: {R: 255, G: 122, B: 158},
+        linkSrc: "https://www.roblox.com/games/18372257158/Drive-and-Crash-Into-People",
+    },
+
+    {
         title: "Chromatic Sync",
         description: "3rd place in the Roblox Connect 2023 Game Jam, theme 'Parallelism'",
         imageSrc:"https://i.imgur.com/CnqbpMn.png",
@@ -80,9 +106,10 @@ const projects = [
         white-space: nowrap;
         overflow: auto;
 
-        margin-left: 5%;
+        margin-left: 2%;
+        margin-top: 4%;
 
-        font-size: 4rem;
+        font-size: 2.5rem;
     }
 
     .resume-page-container {
@@ -92,7 +119,7 @@ const projects = [
         margin-left: 2.5rem;
         margin-right: 2.5rem;
 
-        top: 6rem;
+        top: 7rem;
         position: relative;
 
         width: 100%;
