@@ -1,159 +1,128 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { RouterLink } from 'vue-router'
 
 const open = ref(false)
-const toggle = () => (open.value = !open.value)
-const close = () => (open.value = false)
 </script>
 
 <template>
-  <header class="nav">
-    <div class="container nav-inner">
-      <RouterLink to="/" class="brand mono" @click="close">
-        <span class="brand-dot"></span>noahrepublic
-      </RouterLink>
+  <header id="primary-header">
+    <div class="container header-inner">
+      <RouterLink to="/" class="brand" @click="open = false">noahrepublic</RouterLink>
+
+      <nav>
+        <ul id="primary-navigation" :data-visible="open">
+          <li><RouterLink to="/" @click="open = false">Home</RouterLink></li>
+          <li><RouterLink to="/socials" @click="open = false">Socials</RouterLink></li>
+        </ul>
+      </nav>
 
       <button
-        class="nav-toggle"
+        id="mobile-nav-toggle"
+        aria-controls="primary-navigation"
         :aria-expanded="open"
-        aria-label="Toggle menu"
-        @click="toggle"
+        @click="open = !open"
       >
-        <span :class="{ on: open }"></span>
-        <span :class="{ on: open }"></span>
+        <span class="sr-only">Menu</span>
+        <span class="bar"></span>
+        <span class="bar"></span>
       </button>
-
-      <nav class="nav-links" :data-visible="open">
-        <RouterLink to="/" @click="close">Home</RouterLink>
-        <RouterLink to="/socials" @click="close">Socials</RouterLink>
-        <a href="https://github.com/noahrepublic" target="_blank" rel="noopener" class="nav-cta">
-          GitHub ↗
-        </a>
-      </nav>
     </div>
   </header>
 </template>
 
 <style scoped>
-.nav {
+#primary-header {
   position: fixed;
   inset: 0 0 auto 0;
-  z-index: 50;
-  background: rgba(11, 11, 15, 0.6);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border);
+  z-index: 10;
+  background: #fff;
 }
 
-.nav-inner {
+.header-inner {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  height: 62px;
+  align-items: center;
+  height: 4rem;
 }
 
 .brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  font-weight: 600;
-  font-size: 0.95rem;
-  letter-spacing: -0.02em;
-  color: var(--text);
+  font-size: 1.5rem;
+  font-weight: bold;
 }
 
-.brand-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  box-shadow: 0 0 14px var(--accent);
-}
-
-.nav-links {
+#primary-navigation {
   display: flex;
-  align-items: center;
-  gap: 1.75rem;
+  gap: 2rem;
+  list-style: none;
 }
 
-.nav-links a {
-  font-size: 0.92rem;
-  font-weight: 500;
-  color: var(--muted);
-  transition: color 0.2s var(--ease);
+#primary-navigation a {
+  font-size: 1.25rem;
+  font-weight: bold;
+  transition: opacity 0.15s ease;
 }
 
-.nav-links a:hover,
-.nav-links a.router-link-active {
-  color: var(--text);
+#primary-navigation a:hover,
+#primary-navigation a.router-link-exact-active {
+  opacity: 0.5;
 }
 
-.nav-cta {
-  padding: 0.45rem 0.9rem;
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  color: var(--text) !important;
-  transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
-}
-.nav-cta:hover {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-}
-
-.nav-toggle {
+#mobile-nav-toggle {
   display: none;
-  flex-direction: column;
-  gap: 6px;
-  width: 38px;
-  height: 38px;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  cursor: pointer;
-}
-.nav-toggle span {
-  display: block;
-  width: 18px;
-  height: 2px;
-  background: var(--text);
-  border-radius: 2px;
-  transition: transform 0.25s var(--ease), opacity 0.2s var(--ease);
-}
-.nav-toggle span.on:first-child {
-  transform: translateY(4px) rotate(45deg);
-}
-.nav-toggle span.on:last-child {
-  transform: translateY(-4px) rotate(-45deg);
 }
 
-@media (max-width: 640px) {
-  .nav-toggle {
-    display: flex;
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+@media (max-width: 35em) {
+  #mobile-nav-toggle {
+    display: grid;
+    gap: 6px;
+    place-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    position: relative;
+    z-index: 11;
   }
-  .nav-links {
+
+  .bar {
+    display: block;
+    width: 1.5rem;
+    height: 2px;
+    background: #000;
+    transition: transform 0.2s ease;
+  }
+
+  #mobile-nav-toggle[aria-expanded='true'] .bar:first-of-type {
+    transform: translateY(4px) rotate(45deg);
+  }
+  #mobile-nav-toggle[aria-expanded='true'] .bar:last-of-type {
+    transform: translateY(-4px) rotate(-45deg);
+  }
+
+  #primary-navigation {
     position: fixed;
-    inset: 62px 0 auto 0;
+    inset: 0 0 0 40%;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 1.25rem;
-    padding: 1.75rem clamp(1.25rem, 5vw, 2.5rem) 2rem;
-    background: rgba(11, 11, 15, 0.96);
-    backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--border);
-    transform: translateY(-12px);
-    opacity: 0;
-    pointer-events: none;
-    transition: transform 0.25s var(--ease), opacity 0.25s var(--ease);
+    gap: 1.5rem;
+    padding: 6rem 2rem;
+    background: rgb(250, 250, 250);
+    box-shadow: -8px 0 24px rgba(0, 0, 0, 0.06);
+    transform: translateX(100%);
+    transition: transform 200ms ease-out;
   }
-  .nav-links[data-visible='true'] {
-    transform: translateY(0);
-    opacity: 1;
-    pointer-events: auto;
-  }
-  .nav-links a {
-    font-size: 1.15rem;
+
+  #primary-navigation[data-visible='true'] {
+    transform: translateX(0);
   }
 }
 </style>
