@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import AnimatedNumber from './AnimatedNumber.vue'
 
 defineProps<{
   title: string
@@ -8,7 +9,7 @@ defineProps<{
   imageSrc: string
   tag: string
   featured?: boolean
-  stat?: { value: string; label: string }
+  stat?: { value: number; label: string; compact?: boolean }
 }>()
 
 const card = ref<HTMLElement | null>(null)
@@ -53,7 +54,7 @@ const onLeave = () => {
       </h3>
       <p class="desc">{{ description }}</p>
       <p v-if="stat" class="stat">
-        <span class="stat-value">{{ stat.value }}</span>
+        <span class="stat-value"><AnimatedNumber :value="stat.value" :compact="stat.compact" /></span>
         <span class="stat-label">{{ stat.label }}</span>
       </p>
     </div>

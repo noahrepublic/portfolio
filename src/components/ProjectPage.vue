@@ -7,7 +7,7 @@ const featured = {
   imageSrc: 'https://i.imgur.com/xK5Mu6H.png',
   tag: 'Roblox · Lua',
   linkSrc: 'https://www.roblox.com/games/73956553001240/Volleyball-Legends',
-  stat: { value: '435,775', label: 'peak concurrent players' },
+  stat: { value: 435775, label: 'peak concurrent players' },
 }
 
 const projects = [
@@ -17,7 +17,7 @@ const projects = [
     imageSrc: import.meta.env.BASE_URL + 'vbl-gg.jpg',
     tag: 'Web · Backend',
     linkSrc: 'https://www.vbl.gg/statistics',
-    stat: { value: '525K', label: 'events tracked per day, ~900K on weekends' },
+    stat: { value: 525225, compact: true, label: 'events tracked per day, ~900K on weekends' },
   },
   {
     title: 'Draw Tower Race',
@@ -25,7 +25,7 @@ const projects = [
     imageSrc: 'https://i.imgur.com/fPYFkiE.png',
     tag: 'Roblox · Lua',
     linkSrc: 'https://www.roblox.com/games/18756924020/Draw-Tower-Race',
-    stat: { value: '7,429', label: 'peak concurrent players' },
+    stat: { value: 7429, label: 'peak concurrent players' },
   },
   {
     title: 'Drive and Crash',

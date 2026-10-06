@@ -1,23 +1,18 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import axios from 'axios'
+import AnimatedNumber from './AnimatedNumber.vue'
 
 const roughStart = new Date('06/19/2021')
-const yearsProgramming = (
-  (Date.now() - roughStart.getTime()) /
-  (1000 * 3600 * 24 * 365.25)
-).toFixed(1)
+const yearsProgramming = (Date.now() - roughStart.getTime()) / (1000 * 3600 * 24 * 365.25)
 
 const githubContributions = ref(0)
 const linesWrote = ref(0)
 
-const compact = (n: number) =>
-  Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(n)
-
 const counterUrl = 'https://raw.githubusercontent.com/noahrepublic/contribute-counter/main/'
 
-axios.get(counterUrl + 'contributions.txt').then((res) => (githubContributions.value = res.data))
-axios.get(counterUrl + 'linesWrote.txt').then((res) => (linesWrote.value = res.data))
+axios.get(counterUrl + 'contributions.txt').then((res) => (githubContributions.value = Number(res.data)))
+axios.get(counterUrl + 'linesWrote.txt').then((res) => (linesWrote.value = Number(res.data)))
 </script>
 
 <template>
@@ -32,15 +27,15 @@ axios.get(counterUrl + 'linesWrote.txt').then((res) => (linesWrote.value = res.d
 
     <ul class="intro-stats">
       <li>
-        <h3>{{ yearsProgramming }}</h3>
+        <h3><AnimatedNumber :value="yearsProgramming" :decimals="1" /></h3>
         <p>years programming</p>
       </li>
       <li>
-        <h3>{{ compact(githubContributions) }}</h3>
+        <h3><AnimatedNumber :value="githubContributions" :decimals="1" compact /></h3>
         <p>public contributions</p>
       </li>
       <li>
-        <h3>{{ compact(linesWrote) }}</h3>
+        <h3><AnimatedNumber :value="linesWrote" :decimals="1" compact /></h3>
         <p>lines committed</p>
       </li>
     </ul>
