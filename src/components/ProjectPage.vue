@@ -12,6 +12,14 @@ const featured = {
 
 const projects = [
   {
+    title: 'vbl.gg',
+    description: 'A website for Volleyball Legends. I built the backend and the analytics tracking behind its live stats page.',
+    imageSrc: import.meta.env.BASE_URL + 'vbl-gg.jpg',
+    tag: 'Web · Backend',
+    linkSrc: 'https://www.vbl.gg/statistics',
+    stat: { value: '525K', label: 'events tracked per day, ~900K on weekends' },
+  },
+  {
     title: 'Draw Tower Race',
     description: 'A game I created under the employer Serunite.',
     imageSrc: 'https://i.imgur.com/fPYFkiE.png',
