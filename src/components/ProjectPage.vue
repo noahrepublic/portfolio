@@ -3,7 +3,7 @@ import ProjectCard from './ProjectCard.vue'
 
 const featured = {
   title: 'Volleyball Legends',
-  description: 'A game I created & maintained under the employer Serunite.',
+  description: 'One of the two original programmers. I created and maintain the game as a Senior Programmer at Serunite.',
   imageSrc: 'https://i.imgur.com/xK5Mu6H.png',
   tag: 'Roblox · Lua',
   linkSrc: 'https://www.roblox.com/games/73956553001240/Volleyball-Legends',
