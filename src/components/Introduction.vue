@@ -11,7 +11,13 @@ const linesWrote = ref(0)
 
 const counterUrl = 'https://raw.githubusercontent.com/noahrepublic/contribute-counter/main/'
 
-axios.get(counterUrl + 'contributions.txt').then((res) => (githubContributions.value = Number(res.data)))
+// Live total (public + private) from GitHub's contribution calendar; fall back to the weekly counter.
+axios
+  .get<{ total: Record<string, number> }>('https://github-contributions-api.jogruber.de/v4/noahrepublic?y=all')
+  .then((res) => Object.values(res.data.total).reduce((a, b) => a + b, 0))
+  .catch(() => axios.get(counterUrl + 'contributions.txt').then((res) => Number(res.data)))
+  .then((total) => (githubContributions.value = total))
+
 axios.get(counterUrl + 'linesWrote.txt').then((res) => (linesWrote.value = Number(res.data)))
 </script>
 
@@ -32,7 +38,7 @@ axios.get(counterUrl + 'linesWrote.txt').then((res) => (linesWrote.value = Numbe
       </li>
       <li>
         <h3><AnimatedNumber :value="githubContributions" :decimals="1" compact /></h3>
-        <p>public contributions</p>
+        <p>contributions</p>
       </li>
       <li>
         <h3><AnimatedNumber :value="linesWrote" :decimals="1" compact /></h3>
